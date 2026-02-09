@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sweet and Tasty Food Order</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f1e7;
+        }
+
+        .container {
+            background: white;
+            width: 360px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+
+        label {
+            display: block;
+            margin-top: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #ff8c42;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #e6762f;
+        }
+
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sweet & Tasty Food Order</h2>
+
+    <input type="text" id="customerName" placeholder="Enter your name">
+
+    <label>Food Item</label>
+    <select id="foodItem">
+        <option value="">Select food</option>
+        <option value="Cake|8">Cake ($8)</option>
+        <option value="Ice Cream|5">Ice Cream ($5)</option>
+        <option value="Donut|3">Donut ($3)</option>
+    </select>
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" placeholder="Enter quantity">
+
+    <label>
+        <input type="checkbox" id="extra">
+        Extra Topping ($2)
+    </label>
+
+    <button onclick="calculateOrder()">Place Order</button>
+    <button onclick="resetForm()">Reset</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateOrder() {
+        const name = document.getElementById("customerName").value;
+        const foodValue = document.getElementById("foodItem").value;
+        const quantity = Number(document.getElementById("quantity").value);
+        const extraTopping = document.getElementById("extra").checked;
+
+        // Validation
+        if (name === "" || foodValue === "" || quantity <= 0) {
+            document.getElementById("result").innerHTML =
+                "<span style='color:red'>Please enter valid information!</span>";
+            return;
+        }
+
+        // Array handling
+        const foodData = foodValue.split("|");
+        const foodName = foodData[0];
+        const foodPrice = Number(foodData[1]);
+
+        const toppingPrice = extraTopping ? 2 : 0;
+        const subtotal = foodPrice * quantity;
+
+        // Discount logic
+        let discount = 0;
+        if (quantity >= 5) {
+            discount = subtotal * 0.1; // 10% discount
+        }
+
+        const totalPrice = subtotal + toppingPrice - discount;
+        const orderDate = new Date().toLocaleDateString();
+
+        document.getElementById("result").innerHTML = `
+            Customer: ${name}<br>
+            Food: ${foodName}<br>
+            Price per item: $${foodPrice}<br>
+            Quantity: ${quantity}<br>
+            Extra Topping: ${extraTopping ? "Yes" : "No"}<br>
+            Order Date: ${orderDate}<br>
+            <hr>
+            Subtotal: $${subtotal}<br>
+            Discount: $${discount}<br>
+            <strong>Total Price: $${totalPrice}</strong>
+        `;
+    }
+
+    function resetForm() {
+        document.getElementById("customerName").value = "";
+        document.getElementById("foodItem").value = "";
+        document.getElementById("quantity").value = "";
+        document.getElementById("extra").checked = false;
+        document.getElementById("result").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
